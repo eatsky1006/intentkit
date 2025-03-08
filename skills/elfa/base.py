@@ -2,7 +2,8 @@ from typing import Type
 
 from pydantic import BaseModel, Field
 
-from abstracts.skill import IntentKitSkill, SkillStoreABC
+from abstracts.skill import SkillStoreABC
+from skills.base import IntentKitSkill
 
 base_url = "https://api.elfa.ai"
 
