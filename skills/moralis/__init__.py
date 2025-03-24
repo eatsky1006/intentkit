@@ -30,7 +30,7 @@ class Config(SkillConfig):
     supported_chains: NotRequired[Dict[str, bool]] = {"evm": True, "solana": True}
 
 
-def get_skills(
+async def get_skills(
     config: "Config",
     is_private: bool,
     store: SkillStoreABC,
@@ -63,15 +63,17 @@ def get_skills(
             available_skills.append(skill_name)
 
     # Get each skill using the getter
-    return [
-        get_wallet_skill(
+    result = []
+    for name in available_skills:
+        skill = await get_wallet_skill(
             name, 
             config["api_key"], 
             store,                         
             chain_provider
-        ) 
-        for name in available_skills
-    ]
+        )
+        result.append(skill)
+    
+    return result
 
 
 def get_wallet_skill(
