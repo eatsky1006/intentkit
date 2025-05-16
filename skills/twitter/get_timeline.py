@@ -67,9 +67,8 @@ class TwitterGetTimeline(TwitterBaseTool):
             if not user_id:
                 raise ValueError("Failed to get Twitter user ID.")
 
-            timeline = await client.get_users_tweets(
+            timeline = await client.get_home_timeline(
                 user_auth=twitter.use_key,
-                id=user_id,
                 max_results=max_results,
                 since_id=since_id,
                 expansions=[
