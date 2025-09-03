@@ -259,7 +259,7 @@ class CreditEventConsistencyFixer:
 
             batch_fixed_count = 0
             batch_failed_count = 0
-            
+
             for record in batch:
                 is_consistent, errors = self.check_record_consistency(record)
 
@@ -282,9 +282,11 @@ class CreditEventConsistencyFixer:
                     else:
                         self.failed_fixes += 1
                         batch_failed_count += 1
-            
+
             if batch_fixed_count > 0 or batch_failed_count > 0:
-                logger.info(f"Batch {i // batch_size + 1} completed: {batch_fixed_count} fixed, {batch_failed_count} failed")
+                logger.info(
+                    f"Batch {i // batch_size + 1} completed: {batch_fixed_count} fixed, {batch_failed_count} failed"
+                )
 
         # Commit all changes
         await session.commit()
